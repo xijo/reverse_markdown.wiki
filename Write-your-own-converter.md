@@ -26,9 +26,9 @@ Don't forget to require your new converter inside of you application.
 Next step is to implement the convert method. It will be called whenever a matching tag was found and gets the Nokogiri representation as a parameter.
 
 ```ruby
-def convert(node)
-  content = treat_children(node)
-  if content.strip.empty?
+def convert(node, state = {})
+  content = treat_children(node, state.merge(already_crossed_out: true))
+  if content.strip.empty? || state[:already_crossed_out]
     content
   else
     "~~#{content}~~"
@@ -36,7 +36,7 @@ def convert(node)
 end
 ```
 
-The interesting bit is the call to `treat_children`. This method is inherited from the `Converters::Base` Class and performs a recursive conversion of all child nodes.  
+The interesting bit is the call to `treat_children`. This method is inherited from the `Converters::Base` Class and performs a conversion of all child nodes.  
 If the content is empty we skip the whole tag, cause it looks weird if there is `~~~~` inside of your markdown in the end.
 
 ## 3. Spec it
@@ -70,7 +70,7 @@ end
 Now lets register our new converter so it can be looked up and used.
 
 ```ruby
-ReverseMarkdown::Converters.register :strong, ReverseMarkdown::Converters::Strike.new
+ReverseMarkdown::Converters.register :strike, ReverseMarkdown::Converters::Strike.new
 ReverseMarkdown::Converters.register :del,    ReverseMarkdown::Converters::Strike.new
 ```
 
