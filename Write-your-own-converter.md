@@ -77,6 +77,6 @@ ReverseMarkdown::Converters.register :del,    ReverseMarkdown::Converters::Strik
 Because it's easy and works the same way it is possible to support the `del` tag as well.
 
 
-##5. Summary
+## 5. Summary
 
 That's it and you can see the full implementation of the strikethrough feature here:
